@@ -1,0 +1,10 @@
+post_install() {
+  echo ":: Start it from your app menu or run 'rans0m'. It lives in the system tray."
+  echo ":: On Wayland, mouse/keyboard detection works best if you're in the 'input' group:"
+  echo "::     sudo usermod -aG input \$USER   (then log out and back in)"
+  echo ":: 'rans0m --cleanup' removes every coin and restores wallpaper/cursor if anything is left over."
+}
+
+pre_remove() {
+  echo ":: Run 'rans0m --uninstall-helpers' as your user first to clean up (and remove the GNOME helper extension)."
+}

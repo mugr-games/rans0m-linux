@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=RANS0M
+Comment=Don't move. (Fan-made Doors A-90/RANSOM desktop prank)
+Exec=rans0m
+Icon=rans0m
+Terminal=false
+Categories=Game;
+Keywords=doors;ransom;a90;prank;
+StartupNotify=false
+Actions=Configure;Spawn;Quit;
+
+[Desktop Action Configure]
+Name=Configuration
+Exec=rans0m --config
+
+[Desktop Action Spawn]
+Name=Spawn RANSOM now
+Exec=rans0m --spawn
+
+[Desktop Action Quit]
+Name=Quit RANS0M
+Exec=rans0m --quit

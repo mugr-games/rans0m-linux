@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET 10 (LTS); falls back to .NET 8 when only an older SDK is installed -->
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '10.0'))">net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>rans0m</RootNamespace>
+    <AssemblyName>rans0m</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets\CD-1.ico</ApplicationIcon>
+    <Version>2.1.0.0</Version>
+    <Company>Ixar</Company>
+    <Copyright>Ixar (original), Linux port contributors</Copyright>
+    <!-- makepkg puts src/ and pkg/ next to the project -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);src/**;pkg/**;.publish/**;dist/**;*.pkg.tar*</DefaultItemExcludes>
+    <NoWarn>$(NoWarn);CS8618;CS8600;CS8602;CS8604</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**\*.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" />
+  </ItemGroup>
+
+</Project>
+
